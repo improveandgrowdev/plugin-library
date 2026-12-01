@@ -42,7 +42,7 @@ h1 em{font-style:normal;color:var(--green);background:linear-gradient(transparen
 .card .ptitle{font-family:var(--serif);font-weight:700;color:var(--heading);font-size:22px;line-height:1.25;margin:0}
 .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:6px}
-.t-wp{color:var(--green-dark);background:var(--green-soft)}.t-el{color:#9a5b00;background:var(--orange-soft)}
+.t-wp{color:var(--green-dark);background:var(--green-soft)}.t-el{color:#9a5b00;background:var(--orange-soft)}.t-cli{color:var(--heading);background:#eceeed}
 .ver{font-size:13px;color:var(--text);font-variant-numeric:tabular-nums}
 .desc{margin:0}
 ul{margin:0;padding-left:0;list-style:none}
@@ -158,7 +158,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px}
 const GH = "https://github.com/improveandgrowdev/";
 const TYPES = {
   wp:  { label: "WordPress plugin", cls: "t-wp" },
-  el:  { label: "Elementor widget", cls: "t-el" }
+  el:  { label: "Elementor widget", cls: "t-el" },
+  cli: { label: "WP-CLI command", cls: "t-cli" }
 };
 
 // Add new plugins here. "zip" is the release asset name; leave it out for apps that aren't downloaded.
@@ -196,6 +197,18 @@ const PLUGINS = [
       "<code>rvc_supported_post_types</code> filter and REST field for developers"
     ],
     req: "WordPress 5.9+, PHP 7.4+"
+  },
+  {
+    repo: "find-phones", name: "Find Phones", type: "cli", version: "1.1.0", zip: "find-phones-1.1.0.zip",
+    desc: "Adds wp find-phones, which lists every phone number stored in a site's database and where it lives. Read-only: nothing is changed.",
+    features: [
+      "Scans posts, post meta (Elementor, ACF, Beaver Builder, Divi, menus), options, widgets and terms; comments and user meta are opt-in",
+      "<code>--number</code> finds every spelling of an old number, ready for <code>wp search-replace</code>",
+      "Filter with <code>--area-code</code>, <code>--contains</code>, <code>--post_type</code> or <code>--post_status</code>",
+      "<code>--summary</code> for one row per number; table, CSV, JSON, YAML or count output with edit links"
+    ],
+    req: "WP-CLI. Matches US/Canada numbers by default; --pattern for others",
+    usage: "<code>wp find-phones --require=find-phones.php</code>, or upload the zip as a plugin"
   },
   {
     repo: "room-aware-image", name: "Room Aware Image", type: "el", version: "1.3.0", zip: "room-aware-image-1.3.0.zip",
@@ -236,7 +249,7 @@ function card(p) {
     <h3 class="ptitle">${esc(p.name)}</h3>
     <p class="desc">${esc(p.desc)}</p>
     ${p.features.length ? `<ul>${p.features.map(f => `<li>${f}</li>`).join("")}</ul>` : ""}
-    <div class="req"><b>Requires:</b> ${esc(p.req)}${p.setup ? `<br><b>Settings:</b> ${esc(p.setup)}` : ""}</div>
+    <div class="req"><b>Requires:</b> ${esc(p.req)}${p.setup ? `<br><b>Settings:</b> ${esc(p.setup)}` : ""}${p.usage ? `<br><b>Usage:</b> ${p.usage}` : ""}</div>
     <div class="actions">${dl}<a class="btn" href="${GH}${p.repo}">View repo →</a></div>
   </article>`;
 }
