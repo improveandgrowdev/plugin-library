@@ -250,7 +250,7 @@ function card(p) {
     <p class="desc">${esc(p.desc)}</p>
     ${p.features.length ? `<ul>${p.features.map(f => `<li>${f}</li>`).join("")}</ul>` : ""}
     <div class="req"><b>Requires:</b> ${esc(p.req)}${p.setup ? `<br><b>Settings:</b> ${esc(p.setup)}` : ""}${p.usage ? `<br><b>Usage:</b> ${p.usage}` : ""}</div>
-    <div class="actions">${dl}<a class="btn" href="${GH}${p.repo}">View repo →</a></div>
+    <div class="actions">${dl}<a class="btn" href="${GH}${p.repo}">View repo →</a><a class="btn" href="${GH}${p.repo}/issues">Having issues?</a></div>
   </article>`;
 }
 
